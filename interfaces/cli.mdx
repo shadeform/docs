@@ -121,12 +121,28 @@ shade instances delete <id>
 | Multi-node clusters | `shade clusters list-types`, `shade clusters create ...` |
 | Save a launch config | `shade templates save ...` then `shade instances create --template-id <id>` |
 | Browse interactively | `shade explore` |
+| Update the CLI | `shade update` |
 
 Every command has `--help`, and most groups have a short alias (`shade sk list` is `shade ssh-keys list`). Shell completion is available for Bash, Zsh, Fish and PowerShell:
 
 ```bash
 source <(shade completion zsh)   # or bash, fish, powershell
 ```
+
+## Update
+
+```bash
+shade update            # install the latest release in place
+shade update --check    # only report whether a newer release exists
+```
+
+`shade update` downloads the release for your platform from the [releases page](https://github.com/shadeform/shadeform-cli/releases), verifies it against the release's checksums, and replaces the binary only once the new one is fully written and verified. If you installed with `go install`, it prints the command to run instead of touching the binary. Pass `--version v0.3.2` to install a specific release.
+
+Once a day at most, after a command finishes at an interactive terminal, the CLI prints a one-line note when a newer release exists. The check is a single anonymous request to `api.github.com`. It stays quiet in scripts, CI and agent mode, and you can turn it off with `SHADEFORM_NO_UPDATE_CHECK=1`.
+
+<Note>
+`shade update` is available from v0.3.2. On an older version, run the [install](#install) command again to get the latest release.
+</Note>
 
 ## Scripting and automation
 
