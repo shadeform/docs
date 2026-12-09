@@ -70,7 +70,7 @@ Every client needs two values: the server URL `https://mcp.shadeform.ai` and the
 Claude Desktop does not yet send custom headers to remote servers, so the configuration above uses the `mcp-remote` bridge, which requires Node.js 18 or newer. In Cursor you can reference an environment variable instead of pasting the key: `"MCP-SHADEFORM-API-API-KEY-AUTH": "${env:SHADEFORM_API_KEY}"`.
 </Note>
 
-Restart the client if it does not pick up the change automatically. It should list the `shadeform` server as connected, with one tool per API endpoint (see [Available tools](#available-tools)).
+Restart the client if it does not pick up the change automatically. It should list the `shadeform` server as connected, with the tools listed under [Available tools](#available-tools).
 
 ### Step 2: Ask for something
 
@@ -87,8 +87,7 @@ The assistant will choose from the tools below. Tool arguments mirror the REST A
 
 | Area | Read | Write |
 | --- | --- | --- |
-| Instances | `instances_list`, `instances_get`, `instances_list_types` | `instances_create`, `instances_update`, `instances_restart`, `instances_delete` |
-| Clusters | `clusters_list`, `clusters_get`, `clusters_list_types` | `clusters_create`, `clusters_delete` |
+| Instances | `instances_list`, `instances_get`, `instances_list_types` | `instances_create`, `instances_update`, `instances_update_model`, `instances_restart`, `instances_delete` |
 | Volumes | `volumes_list`, `volumes_get`, `volumes_list_types` | `volumes_create`, `volumes_delete` |
 | SSH keys | `ssh_keys_list`, `ssh_keys_get` | `ssh_keys_add`, `ssh_keys_set_default`, `ssh_keys_delete` |
 | Templates | `templates_list`, `templates_list_featured`, `templates_get` | `templates_save`, `templates_update`, `templates_delete` |

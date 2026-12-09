@@ -5,7 +5,7 @@ icon: 'terminal'
 iconType: 'solid'
 ---
 
-The `shade` CLI wraps the full [Shadeform API](/api-reference/authentication): instances, clusters, volumes, SSH keys and templates. It is generated from the same OpenAPI spec as the API reference, so every endpoint and parameter is available, and it is designed to work equally well for people and for AI coding agents. If you want an assistant to call Shadeform directly as tools rather than through a shell, see the [MCP server](/interfaces/mcp).
+The `shade` CLI wraps the [Shadeform API](/api-reference/authentication) for instances, volumes, SSH keys and templates. It is generated from the same OpenAPI spec as the API reference, so its commands and flags match the endpoints and parameters documented there, and it is designed to work equally well for people and for AI coding agents. If you want an assistant to call Shadeform directly as tools rather than through a shell, see the [MCP server](/interfaces/mcp).
 
 Source and releases live at [github.com/shadeform/shadeform-cli](https://github.com/shadeform/shadeform-cli).
 
@@ -34,7 +34,7 @@ shade version
 ```
 
 <Note>
-The CLI is in beta and may change between releases. For scripts and CI, pin a version with `SHADEFORM_VERSION=v0.3.0` in front of the install command, or `go install github.com/shadeform/shadeform-cli/cmd/shade@v0.3.0`.
+The CLI is in beta and may change between releases. For scripts and CI, pin a version with `SHADEFORM_VERSION=v0.3.3` in front of the install command, or `go install github.com/shadeform/shadeform-cli/cmd/shade@v0.3.3`.
 </Note>
 
 ## Sign in
@@ -126,7 +126,6 @@ shade instances delete <id>
 | Restart an instance | `shade instances restart <id>` |
 | Create a volume | `shade volumes create --cloud <cloud> --region <region> --name data --size-in-gb 500` |
 | Attach a volume at launch | `shade instances create ... --volume-ids <volume-id>` |
-| Multi-node clusters | `shade clusters list-types`, `shade clusters create ...` |
 | Save a launch config | `shade templates save ...` then `shade instances create --template-id <id>` |
 | Browse interactively | `shade explore` |
 | Update the CLI | `shade update` |
