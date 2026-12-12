@@ -58,37 +58,6 @@ on-demand is sold out, and vice versa — so always read the entry matching the 
 intend to launch. Because a region can appear twice, filter the array by `rental_type` rather
 than treating it as one entry per region.
 
-### Spot-only instance types
-Some instance types are offered as spot only: they have a spot price and no on-demand price.
-Each instance type's `rental_types` field lists what it is offered under — `["on_demand"]`,
-`["spot"]`, or both — and a spot-only type looks like this:
-
-```json Spot-only instance type
-{
-  "cloud": "excesssupply",
-  "shade_instance_type": "A6000",
-  "hourly_price": 150,
-  "rental_types": ["spot"],
-  "availability": [
-    {
-      "region": "us-central-1",
-      "available": true,
-      "display_name": "US, Wichita, KS",
-      "rental_type": "spot",
-      "hourly_price": "1.50"
-    }
-  ]
-}
-```
-
-- `availability` holds only `rental_type: "spot"` entries. There is no on-demand entry, not
-  even a sold-out one.
-- The top-level `hourly_price` is the spot price in cents, since there is no on-demand price to
-  show. If you display or compare on-demand prices, skip types whose `rental_types` does not
-  include `on_demand`.
-- It can only be launched as spot. A create request that omits `rental_type`, or sets it to
-  `on_demand`, fails with an error telling you to set `rental_type` to `spot`.
-
 ### Launching a spot instance
 Add `"rental_type": "spot"` to your [Create Instance API](/api-reference/instances/instances-create) request,
 using the `cloud`, `region`, and `shade_instance_type` from a catalog entry that offers spot.
@@ -124,9 +93,7 @@ must be `true` regardless of the cloud:
 
 `rental_type` is optional and defaults to `"on_demand"`. Omitting it — as every request written
 before spot existed does — launches a regular on-demand instance, so existing integrations are
-unaffected; you only get a spot instance by asking for one explicitly. That holds for
-[spot-only instance types](#spot-only-instance-types) too: a request without
-`"rental_type": "spot"` is refused rather than launched as spot.
+unaffected; you only get a spot instance by asking for one explicitly.
 
 If the instance type does not offer spot in that region, the create request fails with a
 descriptive error — you are never silently given an on-demand instance at the on-demand price.
