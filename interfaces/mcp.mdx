@@ -98,7 +98,8 @@ If you would rather have your assistant run commands than call tools, the [`shad
 
 ### Troubleshooting
 
-- **`401 unauthorized access` when connecting.** The header is missing, misspelled, or the key is wrong. The header name is exactly `MCP-SHADEFORM-API-API-KEY-AUTH`.
+- **`401 unauthorized access` when connecting.** The header is missing or misspelled. The header name is exactly `MCP-SHADEFORM-API-API-KEY-AUTH`. A wrong key does not cause this error; see the next item.
+- **The server connects and lists its tools, but calls fail with `The API key was not recognised`.** The header arrived, but the key in it is not valid. The key is only checked when a tool runs, so a wrong, deleted or refreshed key still connects. `instances_list_types` can keep working, because availability is public. Generate a new key in [API settings](https://platform.shadeform.ai/settings/api) and update your client configuration.
+- **A tool returns nothing.** `instances_update`, `instances_restart`, `instances_delete`, `volumes_delete`, `templates_update` and `templates_delete` return an empty result when they succeed. Use the matching `_get` or `_list` tool to confirm the change. `templates_update` replaces the whole template, so send every field you want to keep.
 - **`404 page not found`.** The server is served at the domain root. Use `https://mcp.shadeform.ai` with no path.
-- **Tools are listed but every call fails.** Your key is rejected by the API. Generate a new one in [API settings](https://platform.shadeform.ai/settings/api) and update your client configuration.
 - **Something else.** Reach us at [support@shadeform.ai](mailto:support@shadeform.ai).
